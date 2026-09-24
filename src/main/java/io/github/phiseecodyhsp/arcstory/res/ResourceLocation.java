@@ -81,4 +81,20 @@ public record ResourceLocation(@JsonProperty String category, @JsonProperty Stri
     public static ResourceLocation storyRequirement(String key) {
         return new ResourceLocation("story_requirements", key);
     }
+
+    public static ResourceLocation shutter(String key) {
+        return new ResourceLocation("shutters", key);
+    }
+
+    public static ResourceLocation shutterAudio(String key) {
+        return new ResourceLocation("shutter_audios", key);
+    }
+
+    public static ResourceLocation difficulty(String key) {
+        return new ResourceLocation("difficulties", key);
+    }
+
+    public static ResourceLocation paradigm(String key) {
+        return new ResourceLocation("paradigms", key);
+    }
 }

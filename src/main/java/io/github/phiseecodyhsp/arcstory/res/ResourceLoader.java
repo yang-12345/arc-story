@@ -1,10 +1,9 @@
 package io.github.phiseecodyhsp.arcstory.res;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.databind.*;
-import io.github.phiseecodyhsp.arcstory.model.Chart;
-import io.github.phiseecodyhsp.arcstory.model.Partner;
-import io.github.phiseecodyhsp.arcstory.model.StoryRequirement;
+import io.github.phiseecodyhsp.arcstory.model.*;
 import io.github.phiseecodyhsp.arcstory.model.story.Story;
 import io.github.phiseecodyhsp.arcstory.util.Alerts;
 import javafx.scene.image.Image;
@@ -84,6 +83,10 @@ public final class ResourceLoader {
     private static final Map<String, Chart> CHART_CACHES = new ConcurrentHashMap<>();
     private static final Map<String, Partner> PARTNER_CACHES = new ConcurrentHashMap<>();
     private static final Map<String, StoryRequirement> STORY_REQUIREMENT_CACHES = new ConcurrentHashMap<>();
+    private static final Map<String, Shutter> SHUTTER_CACHES = new ConcurrentHashMap<>();
+    private static final Map<String, ShutterAudio> SHUTTER_AUDIO_CACHES = new ConcurrentHashMap<>();
+    private static final Map<String, Difficulty> DIFFICULTY_CACHES = new ConcurrentHashMap<>();
+    private static final Map<String, Paradigm> PARADIGM_CACHES = new ConcurrentHashMap<>();
 
     private ResourceLoader() {}
 
@@ -307,6 +310,102 @@ public final class ResourceLoader {
         });
     }
 
+    public static Shutter loadShutter(ResourceLocation location) {
+        String resolvedPath = resolvePath(location);
+        if (resolvedPath == null) {
+            return null;
+        }
+        return loadShutter(resolvedPath);
+    }
+
+    public static Shutter loadShutter(String relativePath) {
+        return SHUTTER_CACHES.computeIfAbsent(relativePath, _ -> {
+            try (InputStream is = loadStream(relativePath)) {
+                return MAPPER.readValue(is, Shutter.class);
+            } catch (StreamReadException e) {
+                throw new IllegalArgumentException("Found invalid shutter json content: " + relativePath, e);
+            } catch (DatabindException e) {
+                throw new IllegalArgumentException("Found invalid shutter json structure: " + relativePath, e);
+            } catch (IOException e) {
+                throw new IllegalArgumentException("Shutter not found: " + relativePath, e);
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Shutter loaded failed: " + relativePath, e);
+            }
+        });
+    }
+
+    public static ShutterAudio loadShutterAudio(ResourceLocation location) {
+        String resolvedPath = resolvePath(location);
+        if (resolvedPath == null) {
+            return null;
+        }
+        return loadShutterAudio(resolvedPath);
+    }
+
+    public static Difficulty loadDifficulty(String relativePath) {
+        return DIFFICULTY_CACHES.computeIfAbsent(relativePath, _ -> {
+            try (InputStream is = loadStream(relativePath)) {
+                return MAPPER.readValue(is, Difficulty.class);
+            } catch (StreamReadException e) {
+                throw new IllegalArgumentException("Found invalid shutter json content: " + relativePath, e);
+            } catch (DatabindException e) {
+                throw new IllegalArgumentException("Found invalid shutter json structure: " + relativePath, e);
+            } catch (IOException e) {
+                throw new IllegalArgumentException("Shutter not found: " + relativePath, e);
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Shutter loaded failed: " + relativePath, e);
+            }
+        });
+    }
+
+    public static Difficulty loadDifficulty(ResourceLocation location) {
+        String resolvedPath = resolvePath(location);
+        if (resolvedPath == null) {
+            return null;
+        }
+        return loadDifficulty(resolvedPath);
+    }
+
+    public static Paradigm loadParadigm(String relativePath) {
+        return PARADIGM_CACHES.computeIfAbsent(relativePath, _ -> {
+            try (InputStream is = loadStream(relativePath)) {
+                return MAPPER.readValue(is, Paradigm.class);
+            } catch (StreamReadException e) {
+                throw new IllegalArgumentException("Found invalid shutter json content: " + relativePath, e);
+            } catch (DatabindException e) {
+                throw new IllegalArgumentException("Found invalid shutter json structure: " + relativePath, e);
+            } catch (IOException e) {
+                throw new IllegalArgumentException("Shutter not found: " + relativePath, e);
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Shutter loaded failed: " + relativePath, e);
+            }
+        });
+    }
+
+    public static Paradigm loadParadigm(ResourceLocation location) {
+        String resolvedPath = resolvePath(location);
+        if (resolvedPath == null) {
+            return null;
+        }
+        return loadParadigm(resolvedPath);
+    }
+
+    public static ShutterAudio loadShutterAudio(String relativePath) {
+        return SHUTTER_AUDIO_CACHES.computeIfAbsent(relativePath, _ -> {
+            try (InputStream is = loadStream(relativePath)) {
+                return MAPPER.readValue(is, ShutterAudio.class);
+            } catch (StreamReadException e) {
+                throw new IllegalArgumentException("Found invalid shutter json content: " + relativePath, e);
+            } catch (DatabindException e) {
+                throw new IllegalArgumentException("Found invalid shutter json structure: " + relativePath, e);
+            } catch (IOException e) {
+                throw new IllegalArgumentException("Shutter not found: " + relativePath, e);
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Shutter loaded failed: " + relativePath, e);
+            }
+        });
+    }
+
     public static void playSound(String relativePath) {
         loadAudio(relativePath).play();
     }
@@ -319,5 +418,9 @@ public final class ResourceLoader {
         CHART_CACHES.clear();
         PARTNER_CACHES.clear();
         STORY_REQUIREMENT_CACHES.clear();
+        SHUTTER_CACHES.clear();
+        SHUTTER_AUDIO_CACHES.clear();
+        DIFFICULTY_CACHES.clear();
+        PARADIGM_CACHES.clear();
     }
 }

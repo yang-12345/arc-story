@@ -19,6 +19,7 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public class ArcStoryLauncher extends Application {
@@ -74,7 +75,7 @@ public class ArcStoryLauncher extends Application {
         Runnable onRequirementFinishedCallback = () -> storyScreenViewModel.setRequirementView(null);
         Consumer<ResourceLocation> onRequirementShownCallback = loc ->
                 storyScreenViewModel.setRequirementView(
-                        new StoryRequirementViewModel(ResourceLoader.loadStoryRequirement(loc), onRequirementFinishedCallback)
+                        new StoryRequirementViewModel(Objects.requireNonNull(ResourceLoader.loadStoryRequirement(loc)), onRequirementFinishedCallback)
                 );
 
         Runnable onStoryFinishedCallback = () -> storyScreenViewModel.setStoryView(null);
@@ -86,7 +87,7 @@ public class ArcStoryLauncher extends Application {
         StoryBranchViewModel branch1 = new StoryBranchViewModel();
         ButtonNodeViewModel buttonNode = new ButtonNodeViewModel("Button", ResourceLocation.image("tutorial_illustration"));
         buttonNode.setOnMouseClicked(_ -> System.out.println("Clicked"));
-        branch1.getStoryNodes().addAll(new AvatarNodeViewModel(ResourceLoader.loadPartner(ResourceLocation.partner("hikari"))),
+        branch1.getStoryNodes().addAll(new AvatarNodeViewModel(Objects.requireNonNull(ResourceLoader.loadPartner(ResourceLocation.partner("hikari")))),
                 new StoryEndpointNodeViewModel("Test", ResourceLocation.image("tutorial_illustration"), ResourceLocation.story("test"), onStoryShownCallback),
                 buttonNode);
 

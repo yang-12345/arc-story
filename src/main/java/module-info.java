@@ -17,5 +17,5 @@ module io.github.phiseecodyhsp.arcstory {
     exports io.github.phiseecodyhsp.arcstory.ui.util;
 
     opens io.github.phiseecodyhsp.arcstory.model.story to com.fasterxml.jackson.databind;
-    opens io.github.phiseecodyhsp.arcstory.model to com.fasterxml.jackson.databind;
+    opens io.github.phiseecodyhsp.arcstory.model to com.fasterxml.jackson.databind, org.junit.platform.commons;
 }

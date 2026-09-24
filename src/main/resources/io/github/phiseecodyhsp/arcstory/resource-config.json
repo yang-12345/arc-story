@@ -33,6 +33,12 @@
         "song_jacket_colorless": "images/song_jacket_back_colorless.png",
         "song_jacket_lephen": "images/song_jacket_back_lephon.png",
         "song_jacket_dark_lephon": "images/song_jacket_back_dark_lephon.png",
+        "max_recall_pst": "images/max-recall-pst.png",
+        "max_recall_prs": "images/max-recall-prs.png",
+        "max_recall_ftr": "images/max-recall-ftr.png",
+        "max_recall_byd": "images/max-recall-byd.png",
+        "max_recall_etr": "images/max-recall-etr.png",
+        "max_recall_ins": "images/max-recall-ins.png",
         "lock": "images/song_cell_lock.png",
         "new": "images/new_badge.png"
     },
@@ -85,5 +91,38 @@
     },
     "story_requirements": {
         "test": "story_requirements/test.json"
+    },
+    "shutters": {
+        "arghena": "shutters/arghena.json",
+        "catcry": "shutters/catcry.json",
+        "deinos": "shutters/deinos.json",
+        "finale": "shutters/finale.json",
+        "fracture": "shutters/fracture.json",
+        "grievous": "shutters/grievous.json",
+        "lephon": "shutters/lephon.json",
+        "normal": "shutters/normal.json",
+        "tempestissimo": "shutters/tempestissimo.json",
+        "undying": "shutters/undying.json",
+        "with": "shutters/with.json"
+    },
+    "shutter_audios": {
+        "alt": "shutter_audios/alt.json",
+        "course": "shutter_audios/course.json",
+        "normal": "shutter_audios/normal.json"
+    },
+    "difficulties": {
+        "pst": "difficulties/pst.json",
+        "prs": "difficulties/prs.json",
+        "ftr": "difficulties/ftr.json",
+        "byd": "difficulties/byd.json",
+        "etr": "difficulties/etr.json",
+        "ins": "difficulties/ins.json"
+    },
+    "paradigms": {
+        "light": "paradigms/light.json",
+        "conflict": "paradigms/conflict.json",
+        "achromic": "paradigms/achromic.json",
+        "lephon": "paradigms/lephon.json",
+        "dark_lephon": "paradigms/dark_lephon.json"
     }
 }

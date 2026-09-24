@@ -17,21 +17,13 @@ import javafx.scene.image.Image;
 public record Chart(@JsonProperty String music,
                     @JsonProperty ResourceLocation musicLocation,
                     @JsonProperty String composer,
-                    @JsonProperty double leftBpm,
-                    @JsonProperty double rightBpm,
+                    @JsonProperty String bpm,
                     @JsonProperty Difficulty difficulty,
                     @JsonProperty double rating,
                     @JsonProperty ResourceLocation illustrationLocation,
                     @JsonProperty String illustrator,
                     @JsonProperty String noteDesigner,
                     @JsonProperty Paradigm paradigm) {
-
-    public String getBpm() {
-        // BPM 左右值相等时视为不变, 只显示单个数字
-        return this.leftBpm == this.rightBpm ?
-                MathUtil.doubleToString(this.leftBpm) :
-                MathUtil.doubleToString(this.leftBpm) + "-" + MathUtil.doubleToString(this.rightBpm);
-    }
 
     public String getLevel() {
         return MathUtil.ratingToLevel(this.rating());

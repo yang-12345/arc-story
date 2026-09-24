@@ -2,6 +2,9 @@ package io.github.phiseecodyhsp.arcstory.util;
 
 import io.github.phiseecodyhsp.arcstory.model.Chart;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 public class MathUtil {
 
     /**
@@ -94,5 +97,48 @@ public class MathUtil {
      */
     public static double cube(double value) {
         return value * value * value;
+    }
+
+    /**
+     * 给一个双精度浮点数向正无穷方向保留一位小数.
+     */
+    private static double ceilToOneDecimal(double d) {
+        return BigDecimal.valueOf(d).setScale(1, RoundingMode.CEILING).doubleValue();
+    }
+
+    public static double ptt(double rating, int score, boolean complete) {
+        rating += complete ? 0.2D : 0.0D;
+
+        if (score >= CutoffScores.PM) {
+            return rating + 2.0D;
+        }
+        if (score >= CutoffScores.EX) {
+            return rating + 1.0D + (score - CutoffScores.EX) / 200000.0D;
+        }
+        return rating + (score - CutoffScores.AA) / 300000.0D;
+    }
+
+    public static int score(double rating, double ptt, boolean complete) {
+        rating += complete ? 0.2D : 0.0D;
+
+        if (ptt == rating + 2.0D) {
+            return CutoffScores.PM;
+        }
+        if (ptt >= rating + 1.0D) {
+            return (int) Math.ceil((ptt - rating - 1.0D) * 200000.0D + CutoffScores.EX + 1.0D);
+        }
+        return (int) Math.ceil((ptt - rating) * 300000.0D + CutoffScores.AA + 1.0D);
+    }
+
+    public static double rating(double ptt, int score, boolean complete) {
+        ptt -= complete ? 0.2D : 0.0D;
+
+        if (score >= CutoffScores.PM) {
+            return ceilToOneDecimal(ptt - 2.0D);
+        }
+        if (score >= CutoffScores.EX) {
+            return ceilToOneDecimal(ptt - 1.0D - (score - CutoffScores.EX) / 200000.0D);
+        }
+        return ceilToOneDecimal(ptt - (score - CutoffScores.AA) / 300000.0D);
     }
 }
